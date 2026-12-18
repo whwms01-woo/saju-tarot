@@ -942,7 +942,7 @@
             <div class="compatibility-container">
                 <div class="glass-card compatibility-card" onclick="showSection('chemistry-section')">
                     <span class="card-icon" style="font-size: 2.8rem; margin-bottom: 10px; display: block;">💞</span>
-                    <span class="card-title">AI 연인 궁합 (우주 케미)</span>
+                    <span class="card-title">우주 케미 연인 궁합</span>
                     <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 6px; font-weight: normal; line-height: 1.4;">
                         너와 나의 우주적 궁합 분석!<br>찰떡인지 아님 파국인지 팩트폭행 드감 💥
                     </p>
@@ -1033,7 +1033,7 @@
 
         <!-- Chemistry Section (4단계) -->
         <div id="chemistry-section" class="view-section">
-            <h2 style="margin-bottom: 20px;">AI 연인 궁합 (우주 케미)</h2>
+            <h2 style="margin-bottom: 20px;">우주 케미 연인 궁합</h2>
             
             <div class="glass-card" style="width: 100%; padding: 20px;">
                 <div class="couple-grid">
@@ -1042,7 +1042,7 @@
                         <div class="couple-title">👤 나의 정보</div>
                         <div class="form-group" style="margin-bottom: 12px;">
                             <label>이름</label>
-                            <input type="text" id="chem-my-name" class="form-control" placeholder="홍길동" style="padding: 10px;">
+                            <input type="text" id="chem-my-name" class="form-control" placeholder="이몽룡" style="padding: 10px;">
                         </div>
                         <div class="form-group" style="margin-bottom: 0;">
                             <label>생년월일 / 태어난 시간</label>
@@ -1491,9 +1491,9 @@
                     </div>
                     <div class="action-btn-group">
                         <button class="action-btn btn-save" onclick="downloadAmuletCard('${id}', '${escapeHtml(displayName)}')">
-                            💾 부적 저장
+                            💾 부적 카드
                         </button>
-                        ${storyPayload ? `<button class="action-btn btn-story" onclick="downloadStoryCard('${id}')">📸 스토리 저장</button>` : ''}
+                        ${storyPayload ? `<button class="action-btn btn-story" onclick="downloadStoryCard('${id}')">📸 인스타 스토리</button>` : ''}
                         <button class="action-btn btn-share" onclick="window['${shareKey}']()">
                             📢 공유하기
                         </button>
@@ -1915,7 +1915,7 @@
             // 3단계: 부적 영역 생성 (이름: 나❤️상대방)
             const amuletHtml = generateAmuletHtml('amulet-chem-card', `${myName}❤️${partnerName}`, data.amulet, {
                 title: `💞 ${myName} ❤️ ${partnerName}`,
-                subtitle: 'AI 연인 궁합 (우주 케미)',
+                subtitle: '우주 케미 연인 궁합',
                 quote: data.overall?.quote || '',
                 desc: data.overall?.desc || ''
             });
