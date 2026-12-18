@@ -3,7 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>운명의 별빛 - 타로 & 사주</title>
+    <title>운명의 별빛 - AI 타로 & 사주 & 연인 궁합</title>
+    <meta name="description" content="MZ 도사가 팩폭으로 봐주는 AI 타로, 사주팔자, 연인 궁합(우주 케미)과 맞춤 행운 부적까지 무료로 확인해 보세요!">
+    <meta name="theme-color" content="#060913">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="운명의 별빛 - AI 타로 & 사주 & 연인 궁합 🔮">
+    <meta property="og:description" content="오늘의 원카드 타로, 과거·현재·미래 리딩, 올해 사주, 연인 궁합과 나만의 행운 부적을 무료로 받아보세요!">
+    <meta property="og:url" content="https://saju-tarot-starlight.netlify.app/">
+    <meta property="og:site_name" content="운명의 별빛">
     <style>
         :root {
             --primary: #9b51e0;
@@ -740,6 +747,164 @@
             transform: translateY(-2px);
             box-shadow: 0 6px 15px rgba(255, 235, 0, 0.4);
         }
+
+        /* PC 복채 QR 모달 */
+        .qr-modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(6, 9, 19, 0.82);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            padding: 20px;
+        }
+        .qr-modal-overlay.show {
+            display: flex;
+            animation: fadeIn 0.25s ease;
+        }
+        .qr-modal-box {
+            background: linear-gradient(145deg, #16112b, #0d0a1a);
+            border: 1px solid rgba(255, 235, 0, 0.45);
+            border-radius: 20px;
+            padding: 28px 24px;
+            max-width: 340px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), 0 0 25px rgba(255, 235, 0, 0.12);
+        }
+        .qr-modal-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #ffeb00;
+            margin-bottom: 8px;
+        }
+        .qr-modal-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin-bottom: 18px;
+            word-break: keep-all;
+        }
+        .qr-img-wrap {
+            background: #ffffff;
+            padding: 12px;
+            border-radius: 14px;
+            display: inline-block;
+            margin-bottom: 16px;
+        }
+        .qr-img-wrap img {
+            display: block;
+            width: 190px;
+            height: 190px;
+        }
+        .qr-close-btn {
+            width: 100%;
+            padding: 11px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .qr-close-btn:hover {
+            background: rgba(255, 255, 255, 0.16);
+        }
+
+        /* 타로 모드 토글 & 고민 입력 */
+        .tarot-mode-toggle {
+            display: flex;
+            gap: 8px;
+            width: 100%;
+            margin: 10px 0 14px;
+        }
+        .mode-btn {
+            flex: 1;
+            padding: 10px 8px;
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s;
+        }
+        .mode-btn.active {
+            background: linear-gradient(135deg, #9b51e0, #56ccf2);
+            color: #fff;
+            border-color: transparent;
+            box-shadow: 0 4px 14px rgba(155, 81, 224, 0.4);
+        }
+        .tarot-question-box {
+            width: 100%;
+            margin-bottom: 14px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 14px;
+            padding: 12px;
+        }
+        .topic-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+        .topic-chip {
+            padding: 5px 10px;
+            border-radius: 20px;
+            border: 1px solid rgba(184, 146, 255, 0.35);
+            background: rgba(155, 81, 224, 0.12);
+            color: #e0c3fc;
+            font-size: 0.78rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .topic-chip:hover, .topic-chip.active {
+            background: #9b51e0;
+            color: #fff;
+            border-color: #9b51e0;
+        }
+        .btn-story {
+            background: linear-gradient(135deg, #f2994a, #eb5757);
+            color: #fff;
+        }
+        .daily-lucky-row {
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            margin-top: 14px;
+            flex-wrap: wrap;
+        }
+        .daily-lucky-pill {
+            background: rgba(241, 196, 15, 0.12);
+            border: 1px solid rgba(241, 196, 15, 0.35);
+            color: #ffeaa7;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.82rem;
+            font-weight: 600;
+        }
+        /* 인스타 스토리 9:16 캡처용 오프스크린 카드 */
+        .story-capture-stage {
+            position: fixed;
+            left: -9999px;
+            top: 0;
+            width: 360px;
+            height: 640px;
+            background: linear-gradient(160deg, #0b061d 0%, #240b4c 50%, #090616 100%);
+            color: #fff;
+            padding: 36px 26px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            text-align: center;
+            border: 3px solid #f1c40f;
+            box-sizing: border-box;
+        }
     </style>
 </head>
 <body>
@@ -784,7 +949,20 @@
 
         <!-- Tarot Section -->
         <div id="tarot-section" class="view-section">
-            <h2 style="margin-bottom: 10px;">과거, 현재, 미래를 잇는 타로</h2>
+            <h2 style="margin-bottom: 6px;">운명의 타로 리딩</h2>
+            <div class="tarot-mode-toggle">
+                <button id="mode-btn-three" class="mode-btn active" onclick="setTarotMode('three')">🃏 3장 (과거·현재·미래)</button>
+                <button id="mode-btn-daily" class="mode-btn" onclick="setTarotMode('daily')">☀️ 오늘의 원카드 (1장)</button>
+            </div>
+            <div class="tarot-question-box">
+                <div class="topic-chips">
+                    <button type="button" class="topic-chip" onclick="selectTarotTopic(this, '연애운이 궁금해')">💕 연애</button>
+                    <button type="button" class="topic-chip" onclick="selectTarotTopic(this, '이직/직장운이 궁금해')">💼 이직/직장</button>
+                    <button type="button" class="topic-chip" onclick="selectTarotTopic(this, '금전운이 궁금해')">💰 금전</button>
+                    <button type="button" class="topic-chip" onclick="selectTarotTopic(this, '오늘 하루 흐름이 궁금해')">🌟 오늘 운세</button>
+                </div>
+                <input type="text" id="tarot-question" class="form-control" placeholder="고민이나 질문을 적어보세요 (선택)" style="padding: 10px 12px; font-size: 0.88rem;">
+            </div>
             <div id="tarot-instruction" class="draw-instruction">카드를 3장 뽑아주세요 (과거/현재/미래)</div>
             <div class="tarot-deck">
                 <!-- Cards dynamically injected -->
@@ -933,6 +1111,20 @@
 
     </div>
 
+    <!-- PC 복채 QR 모달 -->
+    <div id="qr-modal" class="qr-modal-overlay" onclick="if(event.target === this) closeQrModal()">
+        <div class="qr-modal-box">
+            <div class="qr-modal-title">💛 카카오페이 복채 보내기</div>
+            <p class="qr-modal-desc">
+                PC에서는 카카오페이 앱이 바로 열리지 않아요.<br>
+                스마트폰 카메라로 아래 QR 코드를 스캔하면<br>즉시 복채(커피값)를 보낼 수 있습니다! ☕
+            </p>
+            <div class="qr-img-wrap">
+                <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=https%3A%2F%2Fqr.kakaopay.com%2FEj8iWdjzG" alt="카카오페이 복채 QR코드">
+            </div>
+            <button type="button" class="qr-close-btn" onclick="closeQrModal()">닫기</button>
+        </div>
+    </div>
 
     <script>
         // 생년월일 드롭다운 초기화
@@ -1030,12 +1222,30 @@
         ];
 
         let selectedCards = [];
+        let tarotMode = 'three'; // 'three' | 'daily'
+
+        function setTarotMode(mode) {
+            tarotMode = mode;
+            document.getElementById('mode-btn-three').classList.toggle('active', mode === 'three');
+            document.getElementById('mode-btn-daily').classList.toggle('active', mode === 'daily');
+            document.getElementById('tarot-result').style.display = 'none';
+            renderTarotDeck();
+        }
+
+        function selectTarotTopic(chipEl, text) {
+            document.querySelectorAll('.topic-chip').forEach(c => c.classList.remove('active'));
+            chipEl.classList.add('active');
+            document.getElementById('tarot-question').value = text;
+        }
 
         function renderTarotDeck() {
             const deckDiv = document.querySelector('.tarot-deck');
             deckDiv.innerHTML = '';
             selectedCards = [];
-            document.getElementById('tarot-instruction').innerText = "카드를 3장 뽑아주세요 (과거/현재/미래)";
+            document.getElementById('tarot-instruction').innerText =
+                tarotMode === 'daily'
+                    ? "오늘의 운세를 알려줄 카드를 1장 뽑아주세요 ☀️"
+                    : "카드를 3장 뽑아주세요 (과거/현재/미래)";
             
             let shuffled = [...majorArcana].sort(() => Math.random() - 0.5);
             
@@ -1048,7 +1258,8 @@
         }
 
         function selectCard(cardEl, card) {
-            if (selectedCards.length >= 3 || cardEl.classList.contains('selected')) return;
+            const targetCount = tarotMode === 'daily' ? 1 : 3;
+            if (selectedCards.length >= targetCount || cardEl.classList.contains('selected')) return;
             
             // 클릭하자마자 바로 뒤집고 이미지 렌더링
             cardEl.classList.add('selected');
@@ -1067,6 +1278,13 @@
             cardEl.innerHTML = `<div style="background:rgba(0,0,0,0.7); color:#fff; width:100%; position:absolute; bottom:0; left:0; font-size:0.65rem; padding:3px 0; font-weight:bold;">${koreanName}</div>`;
 
             const instruction = document.getElementById('tarot-instruction');
+            if (tarotMode === 'daily') {
+                instruction.innerText = "오늘의 우주의 기운을 읽는 중...";
+                setTimeout(() => {
+                    drawTarotReading();
+                }, 500);
+                return;
+            }
             if (selectedCards.length === 1) instruction.innerText = "현재 상황을 나타낼 두 번째 카드를 뽑아주세요.";
             if (selectedCards.length === 2) instruction.innerText = "미래를 나타낼 세 번째 카드를 뽑아주세요.";
             if (selectedCards.length === 3) {
@@ -1162,38 +1380,114 @@
             });
         }
 
-        // PC KakaoPay Click Handler
+        // PC KakaoPay Click Handler (QR 모달)
         function handleKakaoPayClick(event) {
             const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
             if (!isMobile) {
                 event.preventDefault();
-                alert('💡 카카오페이 송금은 모바일 기기(스마트폰)의 카카오톡 앱에서만 작동합니다!\n\n스마트폰으로 사이트(https://saju-tarot.onrender.com)에 접속하시면 카카오페이로 즉시 복채 송금이 가능합니다. 😊\n\n(스마트폰으로 접속하시거나, PC 화면에서 QR 코드를 모바일로 직접 촬영해 송금해 주세요!)');
+                const modal = document.getElementById('qr-modal');
+                if (modal) {
+                    modal.classList.add('show');
+                }
             }
         }
 
+        function closeQrModal() {
+            const modal = document.getElementById('qr-modal');
+            if (modal) modal.classList.remove('show');
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        // 인스타 스토리용 9:16 요약 카드 저장
+        const storyPayloadMap = {};
+        function downloadStoryCard(key) {
+            const payload = storyPayloadMap[key];
+            if (!payload) return;
+            showToast('인스타 스토리용 9:16 카드 제작 중... 📸');
+            loadHtml2Canvas(() => {
+                const stage = document.createElement('div');
+                stage.className = 'story-capture-stage';
+                stage.innerHTML = `
+                    <div style="width:100%;">
+                        <div style="font-size:0.8rem; letter-spacing:2px; color:#b892ff; margin-bottom:8px;">운명의 별빛 · AI 운세</div>
+                        <div style="font-size:1.35rem; font-weight:800; color:#f1c40f; margin-bottom:6px;">${escapeHtml(payload.title)}</div>
+                        <div style="font-size:0.85rem; color:#d0c4e8;">${escapeHtml(payload.subtitle)}</div>
+                    </div>
+                    <div style="width:100%; background:rgba(255,255,255,0.06); border:1px solid rgba(241,196,15,0.45); border-radius:18px; padding:22px 18px;">
+                        <div style="font-size:2.8rem; margin-bottom:10px;">${escapeHtml(payload.icon)}</div>
+                        <div style="font-size:1.1rem; font-weight:800; color:#f2994a; margin-bottom:12px; word-break:keep-all;">"${escapeHtml(payload.quote)}"</div>
+                        <div style="font-size:0.88rem; line-height:1.6; color:#f3edff; word-break:keep-all;">${escapeHtml(payload.desc)}</div>
+                    </div>
+                    <div style="width:100%;">
+                        <div style="font-size:0.8rem; color:#ffeaa7; font-weight:700; margin-bottom:6px;">✨ 나만의 부적: ${escapeHtml(payload.amuletKeyword)}</div>
+                        <div style="font-size:0.72rem; color:#b0a8b9;">${window.location.host}</div>
+                    </div>
+                `;
+                document.body.appendChild(stage);
+                html2canvas(stage, {
+                    useCORS: true,
+                    backgroundColor: '#0b061d',
+                    scale: 2
+                }).then(canvas => {
+                    document.body.removeChild(stage);
+                    const link = document.createElement('a');
+                    link.download = `운명의별빛_스토리_${Date.now()}.png`;
+                    link.href = canvas.toDataURL('image/png');
+                    link.click();
+                    showToast('스토리용 9:16 카드가 저장되었습니다! 📸');
+                }).catch(err => {
+                    document.body.removeChild(stage);
+                    console.error(err);
+                    showToast('이미지 저장에 실패했습니다.');
+                });
+            });
+        }
+
         // Amulet HTML Generator Helper (Stage 3)
-        function generateAmuletHtml(id, name, amuletData) {
+        function generateAmuletHtml(id, name, amuletData, storyPayload) {
             if(!amuletData) return '';
             
             const keyword = amuletData.keyword || "행운 장착";
             const desc = amuletData.desc || "우주가 당신의 성공을 보증합니다.";
             const icon = amuletData.icon || "🔮";
             const displayName = name ? name + "의 부적" : "익명의 행운 부적";
+
+            if (storyPayload) {
+                storyPayloadMap[id] = {
+                    ...storyPayload,
+                    icon: storyPayload.icon || icon,
+                    amuletKeyword: keyword
+                };
+            }
+            const shareKey = `share_${id}`;
+            window[shareKey] = () => shareResult(
+                displayName,
+                `🔮 [운명의 별빛] 나를 지켜줄 행운 부적 도착!\n부적 명칭: ${keyword}\n내 운세 보러가기 ➡️`
+            );
             
             return `
                 <div class="amulet-section">
                     <div id="${id}" class="amulet-card">
                         <div class="amulet-title">🌌 우주 맞춤 행운 부적 🌌</div>
-                        <div class="amulet-name">${displayName}</div>
-                        <div class="amulet-icon">${icon}</div>
-                        <div class="amulet-keyword">"${keyword}"</div>
-                        <div class="amulet-desc">${desc}</div>
+                        <div class="amulet-name">${escapeHtml(displayName)}</div>
+                        <div class="amulet-icon">${escapeHtml(icon)}</div>
+                        <div class="amulet-keyword">"${escapeHtml(keyword)}"</div>
+                        <div class="amulet-desc">${escapeHtml(desc)}</div>
                     </div>
                     <div class="action-btn-group">
-                        <button class="action-btn btn-save" onclick="downloadAmuletCard('${id}', '${displayName}')">
+                        <button class="action-btn btn-save" onclick="downloadAmuletCard('${id}', '${escapeHtml(displayName)}')">
                             💾 부적 저장
                         </button>
-                        <button class="action-btn btn-share" onclick="shareResult('${displayName}', '🔮 [운명의 별빛] 나를 지켜줄 행운 부적 도착!\\n부적 명칭: ${keyword}\\n내 운세 보러가기 ➡️')">
+                        ${storyPayload ? `<button class="action-btn btn-story" onclick="downloadStoryCard('${id}')">📸 스토리 저장</button>` : ''}
+                        <button class="action-btn btn-share" onclick="window['${shareKey}']()">
                             📢 공유하기
                         </button>
                     </div>
@@ -1248,25 +1542,26 @@
 
         async function drawTarotReading() {
             const resultBox = document.getElementById('tarot-result');
+            const question = (document.getElementById('tarot-question')?.value || '').trim();
             
             resultBox.innerHTML = `
                 <div style="padding: 40px 20px; text-align: center; color: #b892ff;">
                     <span style="font-size: 2rem; display: block; margin-bottom: 15px; animation: pulse 1.5s infinite;">🔮</span>
-                    과거, 현재, 미래의 흐름을<br>AI가 분석하고 있습니다...
+                    ${tarotMode === 'daily' ? '오늘의 원카드 기운을' : '과거, 현재, 미래의 흐름을'}<br>AI가 분석하고 있습니다...
                 </div>
             `;
             resultBox.style.display = 'block';
             resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             
             const cardNames = selectedCards.map(c => c.name);
-            // 1단계: 로컬 캐싱 키 (YYYY-MM-DD + 카드조합)
-            const cacheKey = "tarot_" + new Date().toISOString().split('T')[0] + "_" + encodeURIComponent(cardNames.sort().join('_'));
+            // 1단계: 로컬 캐싱 키 (순서 유지 + 모드 + 질문)
+            const cacheKey = `tarot_${tarotMode}_${new Date().toISOString().split('T')[0]}_${encodeURIComponent(cardNames.join('_') + '_' + question)}`;
             const cachedData = localStorage.getItem(cacheKey);
 
             if (cachedData) {
                 console.log("[Cache] Loaded tarot result from localStorage!");
                 setTimeout(() => {
-                    renderTarotResult(JSON.parse(cachedData));
+                    renderTarotResult(JSON.parse(cachedData), question);
                 }, 1200);
                 return;
             }
@@ -1278,7 +1573,7 @@
                 const response = await fetch(`${apiBase}/api/tarot`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ cards: cardNames })
+                    body: JSON.stringify({ cards: cardNames, question, mode: tarotMode })
                 });
                 
                 if (!response.ok) {
@@ -1288,15 +1583,46 @@
                 const data = await response.json();
                 
                 localStorage.setItem(cacheKey, JSON.stringify(data));
-                renderTarotResult(data);
+                renderTarotResult(data, question);
             } catch (error) {
                 console.error(error);
                 renderError(resultBox, error.message, '타로');
             }
         }
 
-        function renderTarotResult(data) {
+        function renderTarotResult(data, question = '') {
             const resultBox = document.getElementById('tarot-result');
+
+            if (tarotMode === 'daily') {
+                const card = selectedCards[0];
+                const koreanName = card.name.split('(')[1].replace(')', '');
+                const amuletHtml = generateAmuletHtml('amulet-tarot-card', '오늘의 나', data.amulet, {
+                    title: '☀️ 오늘의 원카드 타로',
+                    subtitle: question ? `고민: ${question}` : `뽑은 카드: ${koreanName}`,
+                    quote: data.quote || '',
+                    desc: data.desc || ''
+                });
+
+                resultBox.innerHTML = `
+                    <h3 class="result-title">☀️ 오늘의 원카드 리딩 (${escapeHtml(koreanName)})</h3>
+                    <div class="tab-content active" style="display:block; margin-top:12px;">
+                        <div class="large-card-container">
+                            <img src="${card.img}" alt="${escapeHtml(card.name)}" class="large-card-img">
+                        </div>
+                        <div class="tab-quote">"${escapeHtml(data.quote || '')}"</div>
+                        <div class="tab-desc">${escapeHtml(data.desc || '')}</div>
+                        <div class="daily-lucky-row">
+                            ${data.luckyItem ? `<span class="daily-lucky-pill">🍀 행운 아이템: ${escapeHtml(data.luckyItem)}</span>` : ''}
+                            ${data.luckyColor ? `<span class="daily-lucky-pill">🎨 행운 컬러: ${escapeHtml(data.luckyColor)}</span>` : ''}
+                        </div>
+                    </div>
+                    ${amuletHtml}
+                `;
+                resultBox.style.animation = 'none';
+                resultBox.offsetHeight;
+                resultBox.style.animation = 'fadeIn 1s ease';
+                return;
+            }
             
             // 2단계: 과거, 현재, 미래 각 탭 활성화 시 내가 뽑은 카드 이미지를 크게 보여주고 그 밑에 분석 노출
             let tabsHtml = `
@@ -1311,28 +1637,33 @@
                         <div class="large-card-container">
                             <img src="${selectedCards[0].img}" alt="${selectedCards[0].name}" class="large-card-img">
                         </div>
-                        <div class="tab-quote">"${data.past?.quote || ''}"</div>
-                        <div class="tab-desc">${data.past?.desc || ''}</div>
+                        <div class="tab-quote">"${escapeHtml(data.past?.quote || '')}"</div>
+                        <div class="tab-desc">${escapeHtml(data.past?.desc || '')}</div>
                     </div>
                     <div id="tarot-content-present" class="tab-content tarot-tab-content">
                         <div class="large-card-container">
                             <img src="${selectedCards[1].img}" alt="${selectedCards[1].name}" class="large-card-img">
                         </div>
-                        <div class="tab-quote">"${data.present?.quote || ''}"</div>
-                        <div class="tab-desc">${data.present?.desc || ''}</div>
+                        <div class="tab-quote">"${escapeHtml(data.present?.quote || '')}"</div>
+                        <div class="tab-desc">${escapeHtml(data.present?.desc || '')}</div>
                     </div>
                     <div id="tarot-content-future" class="tab-content tarot-tab-content">
                         <div class="large-card-container">
                             <img src="${selectedCards[2].img}" alt="${selectedCards[2].name}" class="large-card-img">
                         </div>
-                        <div class="tab-quote">"${data.future?.quote || ''}"</div>
-                        <div class="tab-desc">${data.future?.desc || ''}</div>
+                        <div class="tab-quote">"${escapeHtml(data.future?.quote || '')}"</div>
+                        <div class="tab-desc">${escapeHtml(data.future?.desc || '')}</div>
                     </div>
                 </div>
             `;
 
             // 3단계: 부적 영역 생성
-            const amuletHtml = generateAmuletHtml('amulet-tarot-card', '익명', data.amulet);
+            const amuletHtml = generateAmuletHtml('amulet-tarot-card', '익명', data.amulet, {
+                title: '🔮 나의 타로 리딩 결과',
+                subtitle: question ? `고민: ${question}` : '과거 · 현재 · 미래 리딩',
+                quote: data.future?.quote || data.present?.quote || '',
+                desc: data.future?.desc || data.present?.desc || ''
+            });
 
             resultBox.innerHTML = `
                 <h3 class="result-title">🌟 당신의 타로 리딩 결과</h3>
@@ -1444,7 +1775,12 @@
             `;
 
             // 3단계: 부적 영역 생성
-            const amuletHtml = generateAmuletHtml('amulet-saju-card', name, data.amulet);
+            const amuletHtml = generateAmuletHtml('amulet-saju-card', name, data.amulet, {
+                title: `🌙 ${name}님의 올해 사주`,
+                subtitle: 'AI 명리학 도사 총운 요약',
+                quote: data.today?.quote || '',
+                desc: data.today?.desc || ''
+            });
 
             resultBox.innerHTML = `
                 <h3 class="result-title">🌙 당신의 맞춤 사주 풀이</h3>
@@ -1570,7 +1906,12 @@
             `;
 
             // 3단계: 부적 영역 생성 (이름: 나❤️상대방)
-            const amuletHtml = generateAmuletHtml('amulet-chem-card', `${myName}❤️${partnerName}`, data.amulet);
+            const amuletHtml = generateAmuletHtml('amulet-chem-card', `${myName}❤️${partnerName}`, data.amulet, {
+                title: `💞 ${myName} ❤️ ${partnerName}`,
+                subtitle: 'AI 연인 궁합 (우주 케미)',
+                quote: data.overall?.quote || '',
+                desc: data.overall?.desc || ''
+            });
 
             resultBox.innerHTML = `
                 <h3 class="result-title">💞 두 사람의 우주 케미 궁합</h3>

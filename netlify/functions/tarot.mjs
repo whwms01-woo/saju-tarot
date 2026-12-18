@@ -2,10 +2,37 @@ import { generateGeminiContent } from '../../lib/gemini.mjs';
 
 export default async (req) => {
     try {
-        const { cards } = await req.json();
+        const { cards, question, mode } = await req.json();
+
+        if (mode === 'daily') {
+            const card = Array.isArray(cards) ? cards[0] : cards;
+            const prompt = `너는 MZ세대가 좋아하는 트렌디하고 유쾌한 타로 마스터야.
+        사용자가 오늘 하루의 운세를 보기 위해 원카드(1장)를 뽑았어.
+        - 오늘의 카드: '${card}'
+        ${question ? `- 사용자의 오늘 고민/관심사: '${question}'` : ''}
+
+        이 카드의 상징적 의미를 바탕으로 오늘 하루의 운세와 행운 팁을 알려줘.
+        조건:
+        1. 'desc'는 2~3문장으로 짧고 임팩트 있게 쓸 것.
+        2. '~요', '~습니다' 대신 '~함', '~셈', '~각' 같은 유쾌한 MZ 팩폭 말투를 사용할 것.
+        3. 오늘의 행운 아이템('luckyItem')과 행운 컬러('luckyColor'), 그리고 오늘의 행운 부적('amulet')을 함께 생성할 것.
+
+        반드시 아래 JSON 형식으로만 답변해:
+        {
+            "quote": "오늘의 핵심 한 줄 요약",
+            "desc": "오늘 하루 상세 풀이 (2~3문장)",
+            "luckyItem": "오늘의 행운 아이템 (예: 아이스 아메리카노)",
+            "luckyColor": "오늘의 행운 컬러 (예: 라벤더 퍼플)",
+            "amulet": { "keyword": "부적 타이틀", "desc": "부적 상세 설명", "icon": "단일 이모지" }
+        }`;
+
+            const jsonResult = await generateGeminiContent(prompt);
+            return Response.json(jsonResult);
+        }
 
         const prompt = `너는 MZ세대가 좋아하는 트렌디하고 유쾌한 타로 마스터야. 
         사용자가 과거, 현재, 미래를 알아보기 위해 총 3장의 카드를 뽑았어.
+        ${question ? `- 사용자의 고민/질문: '${question}' (이 질문에 딱 맞춰서 해석해 줘!)` : ''}
         - 과거 카드: '${cards[0]}'
         - 현재 카드: '${cards[1]}'
         - 미래 카드: '${cards[2]}'
