@@ -12,8 +12,8 @@ const port = process.env.PORT || 3000;
 // Middleware
 app.use(cors());
 app.use(express.json());
-// Serve static files from current directory
-app.use(express.static('./'));
+// Serve static files from public directory
+app.use(express.static('public'));
 
 // Initialize Gemini API
 const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
