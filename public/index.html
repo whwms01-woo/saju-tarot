@@ -11,6 +11,13 @@
     <meta property="og:description" content="오늘의 원카드 타로, 과거·현재·미래 리딩, 올해 사주, 연인 궁합과 나만의 행운 부적을 무료로 받아보세요!">
     <meta property="og:url" content="https://saju-tarot-starlight.netlify.app/">
     <meta property="og:site_name" content="운명의 별빛">
+    <meta property="og:image" content="https://saju-tarot-starlight.netlify.app/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="운명의 별빛 - AI 타로 & 사주 & 연인 궁합 🔮">
+    <meta name="twitter:description" content="오늘의 원카드 타로, 과거·현재·미래 리딩, 올해 사주, 연인 궁합과 나만의 행운 부적을 무료로 받아보세요!">
+    <meta name="twitter:image" content="https://saju-tarot-starlight.netlify.app/og-image.jpg">
     <style>
         :root {
             --primary: #9b51e0;
@@ -105,7 +112,7 @@
         .container {
             width: 100%;
             max-width: 480px;
-            padding: 40px 20px;
+            padding: 40px 20px 65px;
             z-index: 1;
             display: flex;
             flex-direction: column;
@@ -114,7 +121,7 @@
             transition: max-width 0.4s ease;
         }
         .container.wide-container {
-            max-width: 580px;
+            max-width: 620px;
         }
 
         header {
@@ -617,7 +624,7 @@
                 font-size: 2.1rem;
             }
             .container {
-                padding: 25px 12px;
+                padding: 25px 12px 65px;
             }
             .menu-grid {
                 gap: 12px;
@@ -963,7 +970,7 @@
                 </div>
                 <input type="text" id="tarot-question" class="form-control" placeholder="고민이나 질문을 적어보세요 (선택)" style="padding: 10px 12px; font-size: 0.88rem;">
             </div>
-            <div id="tarot-instruction" class="draw-instruction">카드를 3장 뽑아주세요 (과거/현재/미래)</div>
+            <div id="tarot-instruction" class="draw-instruction" style="word-break: keep-all; text-align: center;">카드를 3장 뽑아주세요 (과거/현재/미래)</div>
             <div class="tarot-deck">
                 <!-- Cards dynamically injected -->
             </div>
